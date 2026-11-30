@@ -10,3 +10,10 @@ CalculateBufferTimes/.env
 CalculateBufferTimes/scripts/.env
 CalculateBufferTimes/scripts/01_calculate_buffer_times_LOGFILE.txt
 CalculateBufferTimes/scripts/01_calculate_buffer_times_checkpoint.json
+UseCaseAnalysis/.env
+UseCaseAnalysis/**/__pycache__
+UseCaseAnalysis/logs/
+UseCaseAnalysis/data/raw/
+UseCaseAnalysis/data/analysis.duckdb
+UseCaseAnalysis/data/analysis.duckdb.wal
+UseCaseAnalysis/data/output/transfer_pairs.parquet

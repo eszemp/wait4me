@@ -1,0 +1,12 @@
+duckdb>=1.1
+geopandas>=1.0
+matplotlib>=3.8
+pandas>=2.2
+psycopg2-binary>=2.9   # only needed for 05_export_results.py --postgis
+pyarrow>=15
+pyogrio>=0.10
+python-dotenv>=1.0
+requests>=2.31
+shapely>=2.0
+tqdm>=4.66
+ipykernel>=6.29        # for the notebooks
