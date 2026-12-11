@@ -20,12 +20,13 @@ UseCaseAnalysis/
   |- data/
   |   |- raw/                       (gitignored) stop events per cluster, cluster mapping, fetch log
   |   |- analysis.duckdb            (gitignored) all intermediate and result tables
-  |   `- output/                    exported results + figures
+  |   `- output/                    exported results; figures/paper/ = figures of the AGILE paper
   |- logs/                         (gitignored)
   |- notebooks/
   |   |- 01_validation_spot_checks.ipynb
   |   |- 02_vulnerability_analysis.ipynb
-  |   `- 03_descriptive_statistics.ipynb   headline statements -> data/output/descriptive_statistics_*.md/.csv
+  |   |- 03_descriptive_statistics.ipynb   headline statements -> data/output/descriptive_statistics_*.md/.csv
+  |   `- 04_results_figures.ipynb          numbers for the results section -> data/output/results_numbers.json
   `- scripts/
       |- config.py                  analysis window, thresholds, paths
       |- 01_fetch_stop_events.py
@@ -33,6 +34,8 @@ UseCaseAnalysis/
       |- 03_match_transfers.py
       |- 04_compute_vulnerability.py
       |- 05_export_results.py
+      |- 06_wait_decision_analysis.py
+      |- 07_paper_figures.py       figures of the paper -> data/output/figures/paper/
       `- lib/                       OJP client, ref handling, clustering, transfer times, DuckDB
 ```
 
@@ -59,7 +62,11 @@ python 02_build_services_and_headways.py
 python 03_match_transfers.py
 python 04_compute_vulnerability.py
 python 05_export_results.py                    # add --postgis to write uca_* tables
+python 06_wait_decision_analysis.py            # costs/benefits of holding departures, region types (~1 min)
+python 07_paper_figures.py                     # paper figures, prints the numbers for the text
 ```
+
+`06_wait_decision_analysis.py` evaluates wait decisions for every departure. For holds of 1–5 min it counts the transfers broken at the next 20 stations and reproduces the app's small/medium/large rating (`hold_impact`). For feeder delays of 2/3/5 min it compares the time saved for the waited-for passenger with the time lost downstream (`wait_scenarios.worth_waiting`). The assumptions are listed in its docstring: one passenger per transfer opportunity, no recovery time, only the held trip affected. It also stores a headway-based variant of the downstream loss (`hold_impact.lost_hw_per_stop_min`: a missed connection costs the headway of the missed service, averaged over the downstream stations) and assigns each station a region class (`station_region`: urban / periurban / rural centre / rural) from the BFS municipal typology of its main stop's municipality, downloaded once to `data/raw/`.
 
 **Test runs:** `01_fetch_stop_events.py --stations 8507000,8503000` (stop numbers from the GeoPackage) or `--limit 20`. Fetched clusters are kept and skipped on the next run. A full run simply continues where a test run stopped. `--refetch` forces a new download.
 

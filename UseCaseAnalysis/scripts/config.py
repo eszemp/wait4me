@@ -99,3 +99,25 @@ RUSH_HOURS_LOCAL = [7, 8, 16, 17]
 
 # Penalty used in averages when no further departure exists within window + lookahead.
 NO_NEXT_SERVICE_PENALTY_MIN = 240
+
+# --------------------------------------------------------------------------------------
+# Wait decisions (06_wait_decision_analysis.py)
+# --------------------------------------------------------------------------------------
+HOLD_MIN = [1, 2, 3, 4, 5]            # hold durations of an outgoing service
+FEEDER_DELAYS_MIN = [2, 3, 5]         # arrival delays of the feeder in the wait scenarios
+DOWNSTREAM_STOPS = 20                 # onward stations considered, as NO_OF_CONSIDERED_STOPS in the backend
+APP_RATING_SMALL_MAX_PCT = 10         # backend MAX_THRESHOLD_SMALL_DELAY_IMPACT
+APP_RATING_MEDIUM_MAX_PCT = 40        # backend MAX_THRESHOLD_MEDIUM_DELAY_IMPACT
+
+# Region types of the stations: BFS municipal typology (Gemeindetypologie 2012, 9 types, as of
+# the reference day). Each station gets the municipality of its main stop (stops GeoPackage).
+MUNICIPAL_TYPOLOGY_URL = "https://www.agvchapp.bfs.admin.ch/api/communes/levels?date=09-12-2026"
+MUNICIPAL_TYPOLOGY_CSV = RAW_DIR / "bfs_municipal_levels_2026-12-09.csv"
+MUNICIPAL_TYPOLOGY_COLUMN = "GDETYP2020_9"
+REGION_CLASSES = {                    # BFS type -> region class used in the figures
+    11: "urban", 12: "urban", 13: "urban",
+    21: "periurban", 22: "periurban", 23: "periurban",
+    31: "rural centre",
+    32: "rural", 33: "rural",
+}
+REGION_ORDER = ["urban", "periurban", "rural centre", "rural"]   # stations abroad: "abroad"

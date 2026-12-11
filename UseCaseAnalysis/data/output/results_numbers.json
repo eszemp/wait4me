@@ -1,0 +1,505 @@
+{
+ "dataset": {
+  "stops": 28919,
+  "stations": 27734,
+  "stations_multi_stop": 968,
+  "stations_with_departures": 23067,
+  "stations_with_transfers": 10196,
+  "arrivals": 2510086,
+  "departures": 2496908,
+  "services": 73563,
+  "transfers": 4665183,
+  "arrivals_with_transfer": 1358930,
+  "transfers_per_arrival_with_transfer": 3.43
+ },
+ "buffers": {
+  "share_low_buffer": 0.3410592896355834,
+  "share_vulnerable_of_low": 0.06734506355335666,
+  "stations_mean_buffer_gt5": 8900,
+  "share_stations_mean_buffer_gt5": 0.8728913299333072,
+  "share_stations_median_buffer_le3": 0.09670459003530796,
+  "share_low_buffer_and_headway_ge30": 0.030278769343024696
+ },
+ "potential": {
+  "2": {
+   "broken": 800848,
+   "broken_vulnerable": 53765,
+   "worth_waiting": 231217,
+   "worth_waiting_vulnerable": 39229,
+   "saved_h": 66499.46666666666,
+   "cost_h": 6842.816666666667,
+   "median_hold": 1.0
+  },
+  "3": {
+   "broken": 1203232,
+   "broken_vulnerable": 80836,
+   "worth_waiting": 285944,
+   "worth_waiting_vulnerable": 53732,
+   "saved_h": 86228.0,
+   "cost_h": 9708.65,
+   "median_hold": 2.0
+  },
+  "5": {
+   "broken": 1969878,
+   "broken_vulnerable": 107153,
+   "worth_waiting": 357065,
+   "worth_waiting_vulnerable": 53810,
+   "saved_h": 115295.38333333333,
+   "cost_h": 13368.116666666667,
+   "median_hold": 2.0
+  },
+  "stations_with_half_of_saved_time": 434,
+  "stations_with_any_worth_waiting": 5489
+ },
+ "potential_by_size": {
+  "1 small (< 50 dep/day)": {
+   "stations": 630,
+   "broken": 2823,
+   "worth_waiting": 2142,
+   "saved_h": 2801.45,
+   "share_worth": 0.759,
+   "share_of_saved_time": 0.032
+  },
+  "2 medium (50–199)": {
+   "stations": 3115,
+   "broken": 64634,
+   "worth_waiting": 38677,
+   "saved_h": 24754.483,
+   "share_worth": 0.598,
+   "share_of_saved_time": 0.287
+  },
+  "3 large (200–999)": {
+   "stations": 2142,
+   "broken": 555883,
+   "worth_waiting": 170068,
+   "saved_h": 45182.617,
+   "share_worth": 0.306,
+   "share_of_saved_time": 0.524
+  },
+  "4 hub (≥ 1000)": {
+   "stations": 122,
+   "broken": 579892,
+   "worth_waiting": 75057,
+   "saved_h": 13489.45,
+   "share_worth": 0.129,
+   "share_of_saved_time": 0.156
+  }
+ },
+ "hold_impact": {
+  "1": {
+   "broken": 1.656,
+   "broken_vulnerable": 0.101,
+   "lost_min": 15.477,
+   "median_lost_min": 0.0,
+   "share_no_break": 0.51,
+   "small": 0.554,
+   "medium": 0.285,
+   "large": 0.161
+  },
+  "2": {
+   "broken": 3.374,
+   "broken_vulnerable": 0.204,
+   "lost_min": 31.172,
+   "median_lost_min": 15.0,
+   "share_no_break": 0.377,
+   "small": 0.405,
+   "medium": 0.268,
+   "large": 0.327
+  },
+  "3": {
+   "broken": 5.09,
+   "broken_vulnerable": 0.311,
+   "lost_min": 46.434,
+   "median_lost_min": 27.0,
+   "share_no_break": 0.301,
+   "small": 0.322,
+   "medium": 0.238,
+   "large": 0.44
+  },
+  "4": {
+   "broken": 6.749,
+   "broken_vulnerable": 0.415,
+   "lost_min": 61.42,
+   "median_lost_min": 35.0,
+   "share_no_break": 0.253,
+   "small": 0.268,
+   "medium": 0.21,
+   "large": 0.522
+  },
+  "5": {
+   "broken": 8.368,
+   "broken_vulnerable": 0.512,
+   "lost_min": 75.652,
+   "median_lost_min": 46.0,
+   "share_no_break": 0.222,
+   "small": 0.234,
+   "medium": 0.186,
+   "large": 0.58
+  }
+ },
+ "tradeoff": {
+  "feeder_delay_min": 3,
+  "share_worth_overall": 0.23764660514348024,
+  "share_worth_vulnerable": 0.6647038448216142,
+  "share_worth_not_vulnerable": 0.20688954700480044,
+  "by_headway": {
+   "h<10m": {
+    "n": 633281,
+    "share_worth": 0.138,
+    "median_benefit": 2.0,
+    "median_cost": 25.0
+   },
+   "h10-30m": {
+    "n": 462911,
+    "share_worth": 0.326,
+    "median_benefit": 6.0,
+    "median_cost": 18.0
+   },
+   "h30-60m": {
+    "n": 79879,
+    "share_worth": 0.416,
+    "median_benefit": 17.0,
+    "median_cost": 27.0
+   },
+   "h60m+": {
+    "n": 23743,
+    "share_worth": 0.531,
+    "median_benefit": 14.0,
+    "median_cost": 9.0
+   },
+   "h_none": {
+    "n": 3418,
+    "share_worth": 0.527,
+    "median_benefit": 12.0,
+    "median_cost": 7.0
+   }
+  },
+  "by_app_rating": {
+   "small": {
+    "n": 287683,
+    "share_worth": 0.825,
+    "share_vulnerable": 0.139
+   },
+   "medium": {
+    "n": 375301,
+    "share_worth": 0.088,
+    "share_vulnerable": 0.057
+   },
+   "large": {
+    "n": 540248,
+    "share_worth": 0.029,
+    "share_vulnerable": 0.036
+   }
+  }
+ },
+ "time_of_day": {
+  "0": {
+   "departures": 35358,
+   "broken": 2.08,
+   "broken_vulnerable": 0.516,
+   "lost_min": 139.761,
+   "share_large": 0.265,
+   "feeder_broken": 8922.0,
+   "share_worth": 0.479,
+   "share_vulnerable": 0.243,
+   "saved_h": 7586.767
+  },
+  "1": {
+   "departures": 3645,
+   "broken": 0.915,
+   "broken_vulnerable": 0.402,
+   "lost_min": 87.073,
+   "share_large": 0.117,
+   "feeder_broken": 586.0,
+   "share_worth": 0.623,
+   "share_vulnerable": 0.406,
+   "saved_h": 734.933
+  },
+  "4": {
+   "departures": 4655,
+   "broken": 2.561,
+   "broken_vulnerable": 0.315,
+   "lost_min": 33.441,
+   "share_large": 0.18,
+   "feeder_broken": 805.0,
+   "share_worth": 0.431,
+   "share_vulnerable": 0.097,
+   "saved_h": 84.383
+  },
+  "5": {
+   "departures": 63643,
+   "broken": 4.36,
+   "broken_vulnerable": 0.289,
+   "lost_min": 41.497,
+   "share_large": 0.367,
+   "feeder_broken": 20093.0,
+   "share_worth": 0.289,
+   "share_vulnerable": 0.071,
+   "saved_h": 1350.233
+  },
+  "6": {
+   "departures": 146002,
+   "broken": 5.383,
+   "broken_vulnerable": 0.3,
+   "lost_min": 42.604,
+   "share_large": 0.457,
+   "feeder_broken": 70114.0,
+   "share_worth": 0.23,
+   "share_vulnerable": 0.06,
+   "saved_h": 3668.483
+  },
+  "7": {
+   "departures": 167218,
+   "broken": 5.925,
+   "broken_vulnerable": 0.3,
+   "lost_min": 46.233,
+   "share_large": 0.488,
+   "feeder_broken": 93195.0,
+   "share_worth": 0.212,
+   "share_vulnerable": 0.056,
+   "saved_h": 5102.9
+  },
+  "8": {
+   "departures": 153526,
+   "broken": 5.744,
+   "broken_vulnerable": 0.303,
+   "lost_min": 44.823,
+   "share_large": 0.472,
+   "feeder_broken": 85346.0,
+   "share_worth": 0.214,
+   "share_vulnerable": 0.058,
+   "saved_h": 4764.883
+  },
+  "9": {
+   "departures": 139094,
+   "broken": 5.217,
+   "broken_vulnerable": 0.306,
+   "lost_min": 41.664,
+   "share_large": 0.443,
+   "feeder_broken": 70327.0,
+   "share_worth": 0.228,
+   "share_vulnerable": 0.063,
+   "saved_h": 3887.933
+  },
+  "10": {
+   "departures": 134594,
+   "broken": 5.054,
+   "broken_vulnerable": 0.304,
+   "lost_min": 41.038,
+   "share_large": 0.432,
+   "feeder_broken": 64134.0,
+   "share_worth": 0.234,
+   "share_vulnerable": 0.065,
+   "saved_h": 3531.317
+  },
+  "11": {
+   "departures": 140498,
+   "broken": 4.946,
+   "broken_vulnerable": 0.307,
+   "lost_min": 42.274,
+   "share_large": 0.425,
+   "feeder_broken": 65222.0,
+   "share_worth": 0.24,
+   "share_vulnerable": 0.068,
+   "saved_h": 3947.733
+  },
+  "12": {
+   "departures": 144615,
+   "broken": 4.841,
+   "broken_vulnerable": 0.302,
+   "lost_min": 41.415,
+   "share_large": 0.42,
+   "feeder_broken": 66311.0,
+   "share_worth": 0.242,
+   "share_vulnerable": 0.069,
+   "saved_h": 4073.167
+  },
+  "13": {
+   "departures": 142850,
+   "broken": 4.895,
+   "broken_vulnerable": 0.314,
+   "lost_min": 41.889,
+   "share_large": 0.424,
+   "feeder_broken": 66201.0,
+   "share_worth": 0.238,
+   "share_vulnerable": 0.071,
+   "saved_h": 4158.35
+  },
+  "14": {
+   "departures": 135508,
+   "broken": 5.089,
+   "broken_vulnerable": 0.299,
+   "lost_min": 41.002,
+   "share_large": 0.431,
+   "feeder_broken": 64449.0,
+   "share_worth": 0.234,
+   "share_vulnerable": 0.066,
+   "saved_h": 3540.617
+  },
+  "15": {
+   "departures": 143712,
+   "broken": 5.349,
+   "broken_vulnerable": 0.288,
+   "lost_min": 41.344,
+   "share_large": 0.442,
+   "feeder_broken": 70664.0,
+   "share_worth": 0.226,
+   "share_vulnerable": 0.062,
+   "saved_h": 3739.733
+  },
+  "16": {
+   "departures": 162077,
+   "broken": 5.873,
+   "broken_vulnerable": 0.278,
+   "lost_min": 42.668,
+   "share_large": 0.469,
+   "feeder_broken": 88698.0,
+   "share_worth": 0.217,
+   "share_vulnerable": 0.053,
+   "saved_h": 4331.45
+  },
+  "17": {
+   "departures": 166022,
+   "broken": 5.944,
+   "broken_vulnerable": 0.283,
+   "lost_min": 43.931,
+   "share_large": 0.482,
+   "feeder_broken": 93163.0,
+   "share_worth": 0.215,
+   "share_vulnerable": 0.053,
+   "saved_h": 4570.75
+  },
+  "18": {
+   "departures": 160797,
+   "broken": 5.881,
+   "broken_vulnerable": 0.297,
+   "lost_min": 46.882,
+   "share_large": 0.485,
+   "feeder_broken": 90790.0,
+   "share_worth": 0.213,
+   "share_vulnerable": 0.055,
+   "saved_h": 5133.783
+  },
+  "19": {
+   "departures": 137152,
+   "broken": 5.194,
+   "broken_vulnerable": 0.318,
+   "lost_min": 48.949,
+   "share_large": 0.462,
+   "feeder_broken": 71014.0,
+   "share_worth": 0.232,
+   "share_vulnerable": 0.066,
+   "saved_h": 5329.883
+  },
+  "20": {
+   "departures": 104072,
+   "broken": 4.222,
+   "broken_vulnerable": 0.345,
+   "lost_min": 47.781,
+   "share_large": 0.428,
+   "feeder_broken": 45076.0,
+   "share_worth": 0.273,
+   "share_vulnerable": 0.086,
+   "saved_h": 4464.767
+  },
+  "21": {
+   "departures": 79720,
+   "broken": 3.541,
+   "broken_vulnerable": 0.367,
+   "lost_min": 46.509,
+   "share_large": 0.391,
+   "feeder_broken": 27876.0,
+   "share_worth": 0.327,
+   "share_vulnerable": 0.114,
+   "saved_h": 3382.733
+  },
+  "22": {
+   "departures": 70002,
+   "broken": 3.281,
+   "broken_vulnerable": 0.374,
+   "lost_min": 54.022,
+   "share_large": 0.377,
+   "feeder_broken": 22404.0,
+   "share_worth": 0.353,
+   "share_vulnerable": 0.124,
+   "saved_h": 3424.8
+  },
+  "23": {
+   "departures": 61763,
+   "broken": 2.885,
+   "broken_vulnerable": 0.385,
+   "lost_min": 87.372,
+   "share_large": 0.354,
+   "feeder_broken": 17835.0,
+   "share_worth": 0.4,
+   "share_vulnerable": 0.139,
+   "saved_h": 5405.767
+  }
+ },
+ "routes": {
+  "top_lost_min": [
+   {
+    "line": "IC6",
+    "mode": "rail",
+    "main_destination": "Basel SBB",
+    "lost_min": 437.1
+   },
+   {
+    "line": "IR35",
+    "mode": "rail",
+    "main_destination": "Chur",
+    "lost_min": 333.8
+   },
+   {
+    "line": "IR13",
+    "mode": "rail",
+    "main_destination": "Sargans",
+    "lost_min": 331.0
+   },
+   {
+    "line": "IR35",
+    "mode": "rail",
+    "main_destination": "Chur",
+    "lost_min": 327.3
+   },
+   {
+    "line": "S5",
+    "mode": "rail",
+    "main_destination": "Zug",
+    "lost_min": 297.6
+   },
+   {
+    "line": "IC8",
+    "mode": "rail",
+    "main_destination": "Romanshorn",
+    "lost_min": 294.5
+   },
+   {
+    "line": "S12",
+    "mode": "rail",
+    "main_destination": "Brugg AG",
+    "lost_min": 278.8
+   },
+   {
+    "line": "IC61",
+    "mode": "rail",
+    "main_destination": "Interlaken West",
+    "lost_min": 272.4
+   },
+   {
+    "line": "IC1",
+    "mode": "rail",
+    "main_destination": "St. Gallen",
+    "lost_min": 266.7
+   },
+   {
+    "line": "S8",
+    "mode": "rail",
+    "main_destination": "Winterthur",
+    "lost_min": 262.4
+   }
+  ],
+  "rail_lost_min_median": 60.520270270270274,
+  "bus_lost_min_median": 27.99078341013825
+ }
+}
